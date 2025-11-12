@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:inputLayout="clr-namespace:Syncfusion.Maui.Toolkit.TextInputLayout;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:buttons="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:bottomSheet="clr-namespace:Syncfusion.Maui.Toolkit.BottomSheet;assembly=Syncfusion.Maui.Toolkit"
+    x:Class="SyncfusionTemplate.MainPage"
+    BackgroundColor="#F8F8F8">
+    <Grid>
+        <Grid>
+
+            <!-- Camada 1: Conteúdo principal -->
+            <VerticalStackLayout Padding="14,20" Spacing="12">
+                <Label Text="Formulário Principal" 
+        FontSize="20" 
+        FontAttributes="Bold" 
+        HorizontalOptions="Center" />
+
+                <inputLayout:SfTextInputLayout 
+     Hint="Birth date"
+     HeightRequest="80"
+     OutlineCornerRadius="3"
+     LeadingViewPosition="Inside">
+                    <Entry Placeholder="DD/MM/AAAA"/>
+                    <inputLayout:SfTextInputLayout.LeadingView>
+                        <Label Text="📅" VerticalOptions="Center" />
+                    </inputLayout:SfTextInputLayout.LeadingView>
+                </inputLayout:SfTextInputLayout>
+
+                <inputLayout:SfTextInputLayout 
+     Hint="Outro campo"
+     HeightRequest="80"
+     OutlineCornerRadius="3"
+     LeadingViewPosition="Inside">
+                    <Entry />
+                    <inputLayout:SfTextInputLayout.LeadingView>
+                        <Label Text="🔍" VerticalOptions="Center" />
+                    </inputLayout:SfTextInputLayout.LeadingView>
+                </inputLayout:SfTextInputLayout>
+
+                <buttons:SfButton 
+     x:Name="BtnAbrir"
+     Text="Abrir Detalhes"
+     Background="#6200EE"
+     TextColor="White"
+     CornerRadius="6"
+     Clicked="BtnAbrir_Clicked" />
+
+            </VerticalStackLayout>
+
+        </Grid>
+        <bottomSheet:SfBottomSheet 
+               x:Name="MyBottomSheet"
+               CornerRadius="16"
+               EnableSwiping="True"
+               StateChanged="MyBottomSheet_StateChanged"
+               GrabberBackground="Gray"
+               GrabberCornerRadius="20"
+               GrabberHeight="5"
+               GrabberWidth="80"
+               CollapsedHeight="40"
+               AnimationDuration="300"
+               FullExpandedRatio="1"
+               CollapseOnOverlayTap="False"
+               Background="#FFF"
+               HalfExpandedRatio="0.6"
+               IsOpen="False">
+            <bottomSheet:SfBottomSheet.BottomSheetContent>
+                <Grid RowDefinitions="Auto,*" Padding="10,10,10,40" RowSpacing="20">
+                    <Label Text="Detalhes" FontSize="18" FontAttributes="Bold" />
+                    <!-- ScrollView com um único filho (VerticalStackLayout) -->
+                    <ScrollView  Grid.Row="1" VerticalScrollBarVisibility="Never">
+                        <VerticalStackLayout>
+
+                            <inputLayout:SfTextInputLayout Hint="Nome" OutlineCornerRadius="4">
+                                <Entry Placeholder="Digite seu nome"/>
+                            </inputLayout:SfTextInputLayout>
+
+                            <inputLayout:SfTextInputLayout 
+                    Hint="Data de Nascimento" 
+                    OutlineCornerRadius="4" 
+                    LeadingViewPosition="Inside">
+                                <Entry Placeholder="DD/MM/AAAA"/>
+                                <inputLayout:SfTextInputLayout.LeadingView>
+                                    <Label Text="📅" VerticalOptions="Center" />
+                                </inputLayout:SfTextInputLayout.LeadingView>
+                            </inputLayout:SfTextInputLayout>
+
+                            <inputLayout:SfTextInputLayout 
+                    Hint="Outro campo" 
+                    OutlineCornerRadius="4" 
+                    LeadingViewPosition="Inside">
+                                <Entry Placeholder="Digite algo"/>
+                                <inputLayout:SfTextInputLayout.LeadingView>
+                                    <Label Text="📝" VerticalOptions="Center" />
+                                </inputLayout:SfTextInputLayout.LeadingView>
+                            </inputLayout:SfTextInputLayout>
+
+                            <inputLayout:SfTextInputLayout 
+Hint="Outro campo" 
+OutlineCornerRadius="4" 
+LeadingViewPosition="Inside">
+                                <Entry Placeholder="Digite algo"/>
+                                <inputLayout:SfTextInputLayout.LeadingView>
+                                    <Label Text="📝" VerticalOptions="Center" />
+                                </inputLayout:SfTextInputLayout.LeadingView>
+                            </inputLayout:SfTextInputLayout>
+
+                            <inputLayout:SfTextInputLayout 
+Hint="Outro campo" 
+OutlineCornerRadius="4" 
+LeadingViewPosition="Inside">
+                                <Entry Placeholder="Digite algo"/>
+                                <inputLayout:SfTextInputLayout.LeadingView>
+                                    <Label Text="📝" VerticalOptions="Center" />
+                                </inputLayout:SfTextInputLayout.LeadingView>
+                            </inputLayout:SfTextInputLayout>
+
+                            <inputLayout:SfTextInputLayout 
+Hint="Outro campo" 
+OutlineCornerRadius="4" 
+LeadingViewPosition="Inside">
+                                <Entry Placeholder="Digite algo"/>
+                                <inputLayout:SfTextInputLayout.LeadingView>
+                                    <Label Text="📝" VerticalOptions="Center" />
+                                </inputLayout:SfTextInputLayout.LeadingView>
+                            </inputLayout:SfTextInputLayout>
+
+                            <inputLayout:SfTextInputLayout 
+Hint="Outro campo" 
+OutlineCornerRadius="4" 
+LeadingViewPosition="Inside">
+                                <Entry Placeholder="Digite algo"/>
+                                <inputLayout:SfTextInputLayout.LeadingView>
+                                    <Label Text="📝" VerticalOptions="Center" />
+                                </inputLayout:SfTextInputLayout.LeadingView>
+                            </inputLayout:SfTextInputLayout>
+
+                            <!-- Botão dentro do layout rolável -->
+                            <buttons:SfButton 
+                    Text="Salvar e Fechar"
+                    CornerRadius="8"
+                    Background="#03A9F4"
+                    TextColor="White"
+                    Clicked="FecharBottomSheet_Clicked"/>
+
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </bottomSheet:SfBottomSheet.BottomSheetContent>
+
+        </bottomSheet:SfBottomSheet>
+    </Grid>
+
+</ContentPage>
